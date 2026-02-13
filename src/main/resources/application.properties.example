@@ -1,0 +1,36 @@
+# APPLICATION CONFIG
+spring.application.name=system-sales
+server.port=8080
+
+# LOG CONSOLE
+logging.level.root=INFO
+logging.level.org.springframework.boot=INFO
+logging.level.org.springframework.kafka=INFO
+logging.level.com.system_sales=INFO
+logging.level.org.hibernate.SQL=WARN
+logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss.SSS} | %-5level | [system-sales] %msg%n
+
+# KAFKA CONFIG
+spring.kafka.bootstrap-servers=localhost:9092
+kafka.topic.name=sales-transaction-hatta
+
+# DB PostgreSQL
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=jdbc:postgresql://localhost:5432/your_db
+spring.datasource.username=your_user
+spring.datasource.password=your_password
+spring.datasource.hikari.minimum-idle=2
+spring.datasource.hikari.maximum-pool-size=2
+
+# JPA / HIBERNATE
+spring.jpa.show-sql=true
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# JWT — ganti secret di production
+jwt.secret=your-jwt-secret-min-256-bits-for-hs256
+jwt.expiration-ms=86400000
+
+# USER DUMMY (login API)
+app.user.username=dummy
+app.user.password=dummy123
